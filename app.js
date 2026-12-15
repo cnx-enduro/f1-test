@@ -113,7 +113,7 @@
     $("siteFoot").hidden = false;
   }
 
-  // Visitor count (GoatCounter, free account "cnx-enduro", owner Chu; stats at https://cnx-enduro.goatcounter.com).
+  // Visitor count (GoatCounter, free account "cnx-enduro", owner Chu; stats at https://test-site.invalid).
   // Counting happens only on the real site, never on test copies or test robots. The list and every track page
   // are counted separately, so the stats show which tracks riders open. No cookies, nothing personal.
   const liveSite = location.hostname === "cnx-enduro.github.io" && !navigator.webdriver;
@@ -134,7 +134,7 @@
   // 📊 Who uses Navigate and Ride together, counted per track and per day (Chu 12/13: "how many people use Navigate,
   // what day", the two kept apart). No place, no rider name: only "Navigate: Mae Wang" or "Ride together: Mae Wang". Navigate = the
   // ▶ Navigate button, a fresh start only (a resume after a reload or the ride-back flip isn't a new ride). Ride together
-  // = each rider who starts or joins a ride (ride.js). Shows as event rows on cnx-enduro.goatcounter.com.
+  // = each rider who starts or joins a ride (ride.js). Shows as event rows on test-site.invalid.
   const countUse = (kind, id) => { if (liveSite) try { const t = tracks.find(x => x.id === id);
     window.goatcounter.count({ path: kind + ": " + (t ? t.name : id), title: "Track " + id, event: true }); } catch (e) {} };
   // The total at the very end of the footer, kept quiet: tiny grey text that appears only once the total reaches 100
@@ -405,7 +405,8 @@
     setTall.t = setTimeout(() => map.invalidateSize(), 260);  // after the 0.2 s size change
   };
   const tallGap = () => {  // the header plus the lines down to the track's name stay on screen
-    const h2 = document.querySelector("#detail .detail-head h2");
+    // F1 layout (gpt_F1_track): down to the Navigate / Ride together / GPX buttons, so they show on the first screen too
+    const h2 = (document.documentElement.classList.contains("f1lay") && document.querySelector("#detail .actions")) || document.querySelector("#detail .detail-head h2");
     if (!h2) return;
     const gap = document.querySelector(".top").offsetHeight + (h2.getBoundingClientRect().bottom - wrap.getBoundingClientRect().bottom) + 12;
     wrap.style.setProperty("--tallgap", Math.round(gap) + "px");

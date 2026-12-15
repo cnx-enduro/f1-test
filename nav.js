@@ -86,6 +86,7 @@ function startNavigate(o) {
     </div>
     <button type="button" class="navstop" aria-label="Stop navigating" title="Stop navigating"><i></i><span>NAV</span></button>
     <button type="button" class="navmenu" aria-label="Menu" title="Menu">☰</button>
+    <button type="button" class="navsos" aria-label="SOS: get help">SOS</button>
     <div class="navsun" hidden><button type="button" class="ns-x" aria-label="Close">✕</button><div class="ns-body"></div></div>
     <div class="navahead"></div>
     <div class="navoff" hidden></div>
@@ -113,6 +114,11 @@ function startNavigate(o) {
   big.onclick = () => setBig(false);
   q(".navstop").onclick = () => (o.onNavBtn ? o.onNavBtn() : stop(true));  // asks: ride back / stop / cancel (app.js)
   q(".navmenu").onclick = () => o.onMenu && o.onMenu();
+  // 🆘 SOS (F1 look, sos.js): one tap opens the help sheet; red ring while my group 🆘 is on
+  let lastLL = null;
+  const sosPaint = () => q(".navsos").classList.toggle("on", !!(window.cnxRide && window.cnxRide.sosMine()));
+  q(".navsos").onclick = () => window.cnxSOS && window.cnxSOS.open(() => lastLL);
+  document.addEventListener("cnxsos", sosPaint); sosPaint();
   q(".ns-x").onclick = () => { sunBox.hidden = true; };
   map.on("click", closeSun);
   function closeSun() { if (!sunBox.hidden) { sunBox.hidden = true; setBig(true); } }
@@ -135,7 +141,8 @@ function startNavigate(o) {
   const bw = [L.polyline([], { color: "#133d24", weight: 2.5, opacity: 0.9, interactive: false, className: "navbackway" }),
     L.polyline([], { color: "#133d24", weight: 13, opacity: 1, dashArray: "0 18", lineCap: "round", interactive: false, className: "navbackway" }),
     L.polyline([], { color: "#fbf3d6", weight: 8, opacity: 1, dashArray: "0 18", lineCap: "round", interactive: false, className: "navbackbead" })].map(l => l.addTo(g));
-  const backWay = { setLatLngs: ll => bw.forEach(l => l.setLatLngs(ll)) };
+  // While it shows, the phone's green pointing line hides in the F1 look (.navback, f1.css): one guide at a time (Chu's phone, 12/15)
+  const backWay = { setLatLngs: ll => { bw.forEach(l => l.setLatLngs(ll)); map.getContainer().classList.toggle("navback", ll.length > 0); } };
   // ---- side trails at every split (Chu 12/8): the other dirt tracks and paths near the track, as bold dots UNDER the
   // blue line, so a 2- or 3-way split shows the ways that are not ours. From the offline map (tools/sidetrails.py);
   // the file is kept by the background helper and by 💾, so it shows with no signal too. Night: light dots, dark edge.
@@ -223,6 +230,7 @@ function startNavigate(o) {
   };
 
   const update = (ll, pos) => {
+    lastLL = ll;
     const now = pos ? fixTime(pos) : Date.now();
     nav.last = ll; nav.acc = pos ? pos.coords.accuracy : null;
     nav.fixes.push({ t: now, ll });
@@ -373,7 +381,8 @@ function startNavigate(o) {
     map.off("whereupdate", onWhere); map.off("zoomend", drawChevrons); map.off("click", closeSun);
     clearTimeout(smallT); clearTimeout(toastT); clearInterval(mapRetry);
     if (keep) saveState(); else try { localStorage.removeItem("cnx-nav"); } catch (e) {}
-    g.remove(); sideOff(); removeEventListener("cnxnight", sideLook); map.off("zoomend", sideZoom); if (pin) pin.remove(); ui.remove();
+    document.removeEventListener("cnxsos", sosPaint); if (window.cnxSOS) window.cnxSOS.close();
+    g.remove(); map.getContainer().classList.remove("navback"); sideOff(); removeEventListener("cnxnight", sideLook); map.off("zoomend", sideZoom); if (pin) pin.remove(); ui.remove();
     document.body.classList.remove("navmode"); map.cnxLead = 0;
     if (fromButton && o.onExit) o.onExit();
   }
