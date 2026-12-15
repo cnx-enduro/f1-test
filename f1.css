@@ -2,10 +2,11 @@
    Mint header with a thin strip of paper hills, cream cards, forest-green rounded buttons, soft paper grain, greener map.
    Kept as they are: level colours L0–L4, route colours, safety colours (no-ride red, SOS, record red, lock amber, location blue).
    Night look (html.night) is left alone: every rule here is scoped to html.paper:not(.night). ===== */
-@font-face { font-family: "Nunito F1"; src: url("fonts/nunito-800.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Nunito F1"; src: url("fonts/nunito-800.woff2") format("woff2"); font-weight: 500 850; font-display: swap; }
+@font-face { font-family: "Nunito F1"; src: url("fonts/nunito-900.woff2") format("woff2"); font-weight: 851 900; font-display: swap; }
 /* condensed display capitals for the title, subtitle, nav pills, banner, "Difficulty levels", map-button words (Barlow Condensed Black, SIL OFL) */
-@font-face { font-family: "Barlow Cond F1"; src: url("fonts/barlow-condensed-900.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
-@font-face { font-family: "Barlow Cond F1"; src: url("fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: "Barlow Cond F1"; src: url("fonts/nunito-900.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: "Barlow Cond F1"; src: url("fonts/nunito-800.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
 
 html:root.paper:not(.night) {
   --f1-bg: #dff3df; --f1-mint: #bef3d0; --f1-card: #fffdf6; --f1-card2: #f1f8ec; --f1-line: #d3e5cb;
@@ -680,3 +681,112 @@ html:root.paper:not(.night) body .raincover .rl-knob { width: 52px; background: 
   font-family: var(--f1-disp) !important; font-weight: 900; font-size: 22px; letter-spacing: .02em; box-shadow: 3px 3px 0 rgba(19,61,36,.35), 0 4px 14px rgba(19,61,36,.3); }
 html:root.paper:not(.night) body .raincover .rl-knob.in { background: #fbf3d6; color: var(--f1-green); }
 html:root.paper:not(.night) body .raincover .rl-rings em { font-family: var(--f1-disp) !important; font-weight: 900; font-size: 20px; }
+
+/* ===== Round 2 (Chu's review 15 Dec): ChatGPT's rounded heavy font (Nunito Black) everywhere, sized to the pictures.
+   "Barlow Cond F1" now loads Nunito (see @font-face above), so these rules only fix sizes for the wider letters. ===== */
+html:root.paper:not(.night) .top h1 { text-transform: uppercase; font-size: 27px; line-height: 1.02; letter-spacing: 0; }
+html:root.paper:not(.night) .top p { font-size: 11.5px; letter-spacing: 0; white-space: nowrap; }
+html:root.paper:not(.night) .top p .l1tag { font-size: 12px; }
+html:root.paper:not(.night) .toplinks a { letter-spacing: 0; }
+@media (max-width: 820px) { html:root.paper:not(.night) .toplinks a { font-size: 12px; padding: 8px 9px 7px; } }
+html:root.paper:not(.night) .readfirst b { font-size: 20px; letter-spacing: 0; white-space: nowrap; }
+html:root.paper:not(.night) .lvfold .lvf-t { font-size: 16.5px; letter-spacing: 0; }
+html:root.paper:not(.night) .section, html:root.paper:not(.night) #listHead { font-size: 16px; }
+html:root.paper:not(.night) #list .card h3 { font-size: 21px; line-height: 1.05; }
+html:root.paper:not(.night) #list .stats, html:root.paper:not(.night) #list .stats :is(b, span) { font-size: 14px; font-weight: 700; }
+html:root.paper:not(.night) .detail-head h2 { font-size: 30px; }
+html:root.paper:not(.night) .agree .ag-card b { font-size: 22px; }
+html:root.paper:not(.night) #noticeRows .nhead { font-size: 26px; }
+html:root.paper:not(.night) :is(#noticeRows, .brows) .nrow b { font-size: 18px; }
+html:root.paper:not(.night) .ridesheet .rs-l.tell { font-size: 28px; }
+html:root.paper:not(.night) .tn-news div { font-size: 18px; }
+html:root.paper:not(.night) .tn-news div small { font-size: 13.5px; }
+html:root.paper:not(.night) body .raincover .rl-knob { font-size: 18px; }
+/* #5 Home: the park key in ink with a green swatch (Chu: green instead of red); the strip under the pills gets a drop shadow */
+html.f1lay:root.paper:not(.night) .areakey { color: var(--f1-ink) !important; }
+html.f1lay:root.paper:not(.night) :is(.areakey, .noride) i { border-color: #1f6f35 !important; background: repeating-linear-gradient(0deg, rgba(31,111,53,.75) 0 1px, rgba(31,111,53,.1) 1px 4px) !important; }
+html.f1lay:root.paper:not(.night) #noticeRows .sw, html.f1lay:root.paper:not(.night) .ag-ic .sw { border-color: #1f6f35 !important; background: repeating-linear-gradient(0deg, rgba(31,111,53,.15) 0 3px, #1f6f35 3px 4px) !important; }
+@media (max-width: 820px) {
+  html:root.paper:not(.night) body:not(.navmode) .top { position: relative; z-index: 5; padding-bottom: 10px; border-bottom: 3px solid #9fcf6e; box-shadow: 0 6px 10px -2px rgba(19,61,36,.4); }
+  html:root.paper:not(.night) body:not(.navmode) .mapwrap { position: relative; z-index: 0; }
+}
+/* Buttons as in the pictures (Chu: "squareish round"): rounded rectangles. Main = dark-green gradient, cream words;
+   second = cream with a dark-green rim; small ones = cream tiles with a soft paper shadow. The Back pill stays a pill. */
+html:root.paper:not(.night) .btn { border-radius: 14px; border: 0; background: #fbf3d6; box-shadow: 0 3px 0 #cdbf8e, 0 4px 10px rgba(19,61,36,.12); }
+html:root.paper:not(.night) :is(.btn.navgo, .rs-b.p, .ag-btns button.ok) { border-radius: 14px !important; border: 0 !important;
+  background: linear-gradient(#2a7f3e, #1b6530) !important; box-shadow: 0 3px 0 #0f4220, 0 4px 10px rgba(19,61,36,.25) !important; }
+html:root.paper:not(.night) :is(.btn.ridego, .rs-b.s, .ag-btns button:not(.ok)) { border-radius: 14px !important; background: #f7ebc0 !important;
+  border: 2.5px solid #1b6530 !important; box-shadow: 0 3px 0 #cdbf8e, 0 4px 10px rgba(19,61,36,.12) !important; }
+html:root.paper:not(.night) .btn.dirgo { border: 0; }
+html:root.paper:not(.night) #detail .actions .btn.navgo, html:root.paper:not(.night) #detail .actions .btn.ridego { font-size: 21px; min-height: 56px; }
+html:root.paper:not(.night) #detail .actions .btn:not(.navgo):not(.ridego) { font-size: 14px; border-radius: 12px; }
+/* the bottom hills, whole (cut from the ChatGPT home picture, img/f1/hills-band.webp) */
+html:root.paper:not(.night) #listHead { padding-bottom: 104px; background: url("img/f1/hills-band.webp") center bottom / 100% auto no-repeat; }
+html:root.paper:not(.night) .top h1 { font-size: 24px; }
+@media (max-width: 820px) { html:root.paper:not(.night) .toplinks a { font-size: 11.5px; padding: 8px 7px 7px; } }
+/* #17 Walk: no "Don't turn the screen off" bar (Chu 15 Dec: not needed, the site becomes an app soon) */
+html.f1lay .walkwarn { display: none !important; }
+/* #18 Find my bike, simpler (Chu 15 Dec: "much simpler", gpt_F1_findbike): while it guides you, only Walk and the compass
+   stay on the map; the distance is a big cream card at the top, the button a big cream bar at the bottom (tap = stop, as before) */
+html.f1lay:root.paper:not(.night) body.walkguide:not(.navmode) :is(.leaflet-bar.rainlock, .leaflet-bar.offsave, .leaflet-bar.recbtn, .leaflet-control-layers, .leaflet-bar.locate, .leaflet-control-attribution, .leaflet-control-scale) { visibility: hidden; }
+html.f1lay:root.paper:not(.night) body.walkguide .walkst.wide { left: 10px; right: 10px; top: 10px; max-width: none; min-height: 66px; padding: 8px 16px; gap: 12px; border-radius: 22px; align-items: center; }
+html.f1lay:root.paper:not(.night) body.walkguide .walkst.wide .bikeic { width: 54px; height: 36px; color: var(--f1-ink); }
+html.f1lay:root.paper:not(.night) body.walkguide .walkst.wide b { font: 900 38px/1 var(--f1-disp) !important; color: var(--f1-ink); }
+html.f1lay:root.paper:not(.night) body.walkguide .walkst.wide small { font: 900 18px/1.1 var(--f1-disp) !important; color: var(--f1-ink); }
+html.f1lay:root.paper:not(.night) body.walkguide:not(.navmode) .findbike.on { left: 10px; right: 10px; bottom: 12px; max-width: none; height: 62px; border-radius: 22px; font-size: 26px;
+  background: linear-gradient(#fdf5d9, #f3e3ae); box-shadow: 0 4px 0 #cdbf8e, 0 6px 14px rgba(19,61,36,.3); }
+/* #37 Map buttons as gpt_F1_sheetbuttons: cream circle with a soft shadow (no dark ring), a bigger icon, the word UNDER the
+   circle; "on" = the same cream circle with a bright green glow (was orange / blue). Record keeps its red. */
+html.f1lay:root.paper:not(.night) :is(.leaflet-bar.walkbtn, .leaflet-bar.recbtn, .leaflet-bar.offsave, .leaflet-bar.rainlock, .leaflet-bar.locate) a,
+html.f1lay:root.paper:not(.night) .leaflet-bar.compass a { border: 0 !important; background: radial-gradient(circle at 50% 35%, #fffbe8, #f4e6b8) !important; color: var(--f1-ink) !important; position: relative; overflow: visible !important; }
+html.f1lay:root.paper:not(.night) .leaflet-bottom.leaflet-right .compass.leaflet-control { border: 0 !important; }
+html.f1lay:root.paper:not(.night) :is(.leaflet-bar.walkbtn, .leaflet-bar.recbtn, .leaflet-bar.offsave, .leaflet-bar.rainlock) a::before {
+  position: absolute; top: calc(100% + 2px); left: 50%; transform: translateX(-50%); white-space: nowrap; color: var(--f1-ink) !important; font-size: 12.5px !important;
+  text-shadow: 0 0 2px #fbf3d6, 0 0 3px #fbf3d6, 0 0 5px #fbf3d6; }
+html.f1lay:root.paper:not(.night) .leaflet-bar.offsave a::before { font-size: 11.5px !important; }
+html.f1lay:root.paper:not(.night) :is(.leaflet-bar.rainlock a svg, .leaflet-bar.offsave a svg, .leaflet-bar.walkbtn .wink) { width: 30px !important; height: 30px !important; }
+html.f1lay:root.paper:not(.night) .leaflet-bottom.leaflet-left > .leaflet-control:not(.leaflet-control-scale) { margin-bottom: 22px; }
+html.f1lay:root.paper:not(.night) :is(.leaflet-bar.walkbtn a.on, .leaflet-bar.rainlock a.on, .leaflet-bar.locate a.on, .leaflet-bar.compass a.route, .leaflet-bar.offsave a.saved) {
+  box-shadow: 0 0 0 3px #62e24c, 0 0 12px 5px rgba(98,226,76,.7) !important; }
+html.f1lay:root.paper:not(.night) .leaflet-bar.compass a.route svg :is(.s, .c) { fill: var(--f1-ink) !important; }
+html.f1lay:root.paper:not(.night) .leaflet-bar.recbtn a.on { box-shadow: 0 0 0 3px #e53935, 0 0 12px 5px rgba(229,57,53,.55) !important; }
+html.f1lay:root.paper:not(.night) .locate .locsign { border: 0; box-shadow: 0 2px 0 #cdbf8e; }
+html.f1lay:root.paper:not(.night) .locate .locsign.on { background: #1f6f35; color: #fffdf6; }
+html.f1lay:root.paper:not(.night) .leaflet-control-layers { border: 0 !important; background: radial-gradient(circle at 50% 35%, #fffbe8, #f4e6b8); }
+
+/* #42 Pop-up messages as gpt_F1_sheettoasts: a cream pill, soft paper shadow, no dark rim, dark-green rounded heavy words */
+html.f1lay:root.paper:not(.night) :is(.cnxtoast, .ridetoast, .navtoast, .navmapmsg) { background: linear-gradient(#fdf6dc, #f5e7b8) !important; color: var(--f1-ink) !important; border: 0 !important;
+  border-radius: 26px !important; padding: 12px 20px !important; box-shadow: 0 3px 0 #d6c48f, 0 8px 20px rgba(19,61,36,.25) !important; text-align: center;
+  font: 900 22px/1.15 var(--f1-disp) !important; }
+html.f1lay:root.paper:not(.night) :is(.cnxtoast, .ridetoast) small { font: 800 14px/1.2 var(--f1-font) !important; color: #4b5a3e !important; margin-top: 4px; }
+html.f1lay:root.paper:not(.night) body:not(.navmode) .cnxtoast { top: 50%; transform: translate(-50%, -50%); }
+/* #39 Warning banners as gpt_F1_sheetbanners: yellow rounded bars, dark-green words */
+html.f1lay:root.paper:not(.night) :is(.leaflet-tooltip.zonetip, .navdark) { background: linear-gradient(#ffd25a, #f4b21c) !important; color: var(--f1-ink) !important; border: 0 !important;
+  border-radius: 18px !important; box-shadow: 0 3px 0 #b98410, 0 6px 14px rgba(19,61,36,.25) !important; font: 900 17px/1.15 var(--f1-disp) !important; padding: 8px 14px !important; }
+html.f1lay:root.paper:not(.night) .leaflet-tooltip.zonetip span { font: 800 12.5px/1.2 var(--f1-font) !important; color: var(--f1-ink); }
+html.f1lay:root.paper:not(.night) .leaflet-tooltip-top.zonetip::before { border-top-color: #f4b21c !important; }
+html.f1lay:root.paper:not(.night) .locate .locmsg { background: linear-gradient(#ffd25a, #f4b21c) !important; color: var(--f1-ink) !important; border: 0 !important; border-radius: 14px !important;
+  box-shadow: 0 3px 0 #b98410 !important; font: 900 14px/1.2 var(--f1-disp) !important; }
+/* #25 Record as gpt_F1_record + sheetbuttons: the button a cream circle with a red dot and a red glow; the time a cream pill with a red dot */
+html.f1lay:root.paper:not(.night) .leaflet-bar.recbtn a.on { animation: none !important; }
+html.f1lay:root.paper:not(.night) .leaflet-bar.recbtn a i, html.f1lay:root.paper:not(.night) .leaflet-bar.recbtn a.on i { width: 24px !important; height: 24px !important; border-radius: 50% !important;
+  background: radial-gradient(circle at 40% 35%, #ff5a4f, #d21f1f) !important; }
+html.f1lay:root.paper:not(.night) .leaflet-bar.recbtn a.on::before { color: var(--f1-ink) !important; }
+html.f1lay:root.paper:not(.night) .recsign { background: linear-gradient(#fdf6dc, #f5e7b8) !important; color: var(--f1-ink) !important; border: 0 !important; border-radius: 999px !important;
+  padding: 4px 12px 4px 10px !important; box-shadow: 0 2px 0 #d6c48f, 0 4px 10px rgba(19,61,36,.25) !important; font: 900 16px/1.1 var(--f1-disp) !important; }
+html.f1lay:root.paper:not(.night) .recsign::before { width: 10px !important; height: 10px !important; border-radius: 50% !important; background: #e53935 !important; margin-right: 6px !important; vertical-align: 0 !important; }
+/* #9–#11 and #20–#22: bigger titles and buttons, as in the pictures (sheet buttons stay pills there) */
+html:root.paper:not(.night) .agree .ag-head { font-size: 33px !important; line-height: 1.05; }
+html:root.paper:not(.night) .agree .ag-card b { font-size: 25px !important; }
+html:root.paper:not(.night) .agree .ag-btns button { font-size: 25px !important; min-height: 60px; border-radius: 999px !important; }
+html:root.paper:not(.night) .recbox.ef :is(h3, .ef-h) { font-size: 38px !important; line-height: 1.05; }
+html:root.paper:not(.night) .recbox.ef .ef-sub, html:root.paper:not(.night) .recbox.ef > p { font-size: 17px !important; }
+html:root.paper:not(.night) .recbox.ef .recstats span { padding: 10px 14px; font-size: 20px; }
+html:root.paper:not(.night) .recbox.ef .recstats b { font-size: 22px; }
+html:root.paper:not(.night) .recbox .btn.ef-go { font-size: 24px !important; height: 64px; }
+/* #27 menu: bigger titles and icons, as in gpt_F1_menu */
+html:root.paper:not(.night) .mrow { min-height: 68px; }
+html:root.paper:not(.night) .mrow > i { transform: scale(1.5); width: 52px; }
+html:root.paper:not(.night) .mrow > span { font-size: 24px; }
+html:root.paper:not(.night) .rs-box:has(.mrow) h2 { font-size: 34px; }
+html:root.paper:not(.night) .recbox.ef :is(h3, .ef-h) { font-size: 32px !important; }

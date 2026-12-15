@@ -1124,7 +1124,8 @@ function addRecord(map) {
 
 // No-ride zones, on every map: Doi Suthep-Pui National Park striped red under the tracks, and a "No-ride zone"
 // label while the cursor is inside it (a tap on a phone). key: true adds the legend in the corner.
-const RESTRICTED = "#ff2a2a";
+// F1 look: dark green instead of red, as in the ChatGPT picture (Chu 15 Dec, review #5)
+const RESTRICTED = document.documentElement.classList.contains("f1lay") ? "#1f6f35" : "#ff2a2a";
 let zoneData = null;
 function addNoRideZones(map, opts = {}) {
   zoneData = zoneData || fetch("areas/doi-suthep-pui.geojson").then(r => r.json());
@@ -1359,6 +1360,9 @@ function addWalk(map) {
         steps: L.polyline([], { color: "#ff8a1f", weight: 4, dashArray: "2 8", lineCap: "round", interactive: false }).addTo(g),
         gaps: L.polyline([], { color: "#ff8a1f", weight: 3, dashArray: "10 8", opacity: 0.9, interactive: false }).addTo(g),
         feet: L.layerGroup().addTo(g), bike: null };
+      if (document.documentElement.classList.contains("f1lay")) {  // F1 (gpt_F1_findbike): the way to the bike cream, a soft dark edge
+        layers.guideEdge.setStyle({ color: "#133d24", weight: 12, opacity: 0.35 }); layers.guide.setStyle({ color: "#fbf3d6", weight: 7 });
+      }
     }
     status.hidden = false; find.hidden = false; if (btn) { btn.classList.add("on"); btn.title = "Walk on. Tap twice to end"; }
     draw(); paintStatus(); map.fire("walkchange", { on: true });
