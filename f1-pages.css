@@ -1,0 +1,207 @@
+/* F1 Paper Hills look for the inner pages (Chu 12/14, ChatGPT mockups gpt_F1_rules, _navguide, _rideguide, _share,
+   _join, _privacy). Restyle only: every word stays. A page opts in with <body class="f1p"> and loads this after
+   paper-pages.css / its own styles. Mint header with hills, cream cards, dark-green rounded type, big green numbers. */
+@font-face { font-family: "Nunito F1"; src: url("fonts/nunito-800.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Barlow Cond F1"; src: url("fonts/barlow-condensed-900.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+
+html:has(body.f1p) { --ink: #133d24; --muted: #4c6b55; --cream: #fbf3d6; --mint: #bef3d0; --green: #1f7a3a; --deep: #0f4a22;
+  --bg: #dff3df; --surface: #fbf3d6; --line: #e2d3a4; --text: #133d24; --accent: #1f7a3a; --gold: #1f7a3a; color-scheme: light; }
+body.f1p { margin: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"), #dff3df !important;
+  color: var(--ink) !important; font: 800 16px/1.4 "Nunito F1", ui-rounded, system-ui, sans-serif !important; }
+body.f1p :is(h1, h2, h3, h4, b, strong, summary, label, button, dt, dd, .rl, .lead, .back, footer, .thanks, small, span, p, a, i, li, td, th, div):not(#f1) {
+  font-family: "Nunito F1", ui-rounded, system-ui, sans-serif !important; text-transform: none !important; letter-spacing: 0 !important; }
+body.f1p main { max-width: 640px !important; margin: 0 auto; padding: 0 12px 28px !important; }
+body.f1p a { color: var(--green); }
+
+/* header: mint paper, cream back pill, big title, hills band with the pin */
+body.f1p .f1head { position: relative; margin: 0 -12px 14px; padding: 14px 16px 78px; overflow: hidden;
+  background: url("img/f1/hills-footer.webp") center bottom / 100% 70px no-repeat, var(--mint); }
+body.f1p .f1head::after { content: ""; position: absolute; right: 22px; top: 22px; width: 34px; height: 46px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 46'%3E%3Cpath d='M17 45C17 45 2 28 2 16a15 15 0 0 1 30 0c0 12-15 29-15 29Z' fill='%231f6f35'/%3E%3Ccircle cx='17' cy='16' r='6' fill='%23bef3d0'/%3E%3C/svg%3E") no-repeat; }
+body.f1p .back, html.paper body.f1p .back { display: inline-flex; min-height: 0; margin: 0 !important; padding: 6px 14px; border: 0; border-radius: 999px; background: var(--cream);
+  color: var(--ink) !important; font-size: 16px; font-weight: 800; box-shadow: 0 3px 0 #cdbf8e, 0 4px 10px rgba(19,61,36,.12); }
+body.f1p .back:hover { background: #fff6dc; }
+body.f1p h1 { margin: 12px 60px 2px 0 !important; color: var(--ink) !important; font-size: 34px !important; line-height: 1.05 !important; font-weight: 900 !important; }
+body.f1p .f1head .lead, body.f1p .f1head .intro { margin: 0 !important; color: var(--ink) !important; font-size: 18px !important; max-width: none; }
+body.f1p h2 { color: var(--ink) !important; font-size: 23px !important; font-weight: 900 !important; margin: 22px 2px 10px !important; padding: 0 !important; }
+
+/* tabs (the four rule books): cream pills, the page you're on dark green */
+body.f1p .topnav { display: flex !important; flex-wrap: wrap; gap: 8px; margin: 0 0 12px !important; }
+html body.f1p .topnav .card { min-height: 44px; padding: 8px 16px !important; border: 0 !important; border-radius: 999px; background: var(--cream) !important;
+  box-shadow: 0 3px 0 #d6c48f, 0 4px 10px rgba(19,61,36,.1); }
+html body.f1p .topnav .card b { color: var(--ink) !important; font-size: 16px !important; }
+html body.f1p .topnav .card.on { background: var(--green) !important; box-shadow: 0 3px 0 var(--deep), 0 4px 10px rgba(19,61,36,.2); }
+html body.f1p .topnav .card.on b { color: #fffdf6 !important; }
+
+/* the photo hero becomes the yellow warning strip (its words kept; the photo is not shown in this look) */
+html.paper body.f1p .hero { display: block; min-height: 0; margin: 0 0 12px; padding: 12px 16px; border-radius: 18px; overflow: visible; background: #fbf2a6;
+  box-shadow: 0 3px 0 #d8c660, 0 6px 14px rgba(19,61,36,.1); }
+html.paper body.f1p .hero img, html.paper body.f1p .hero::after { display: none !important; }
+html.paper body.f1p .hero .q { position: static; padding: 0; text-align: left; margin: 0; }
+html.paper body.f1p .hero .q p { color: var(--ink) !important; text-shadow: none; font-size: 18px !important; line-height: 1.3; font-weight: 900; }
+html.paper body.f1p .hero .q p::before { content: "⚠ "; }
+html.paper body.f1p .hero .q b, html.paper body.f1p .hero .q small { display: inline; margin: 4px 0 0; color: var(--muted) !important; text-shadow: none; font-size: 12px !important; }
+html.paper body.f1p .hero .q b::after { content: " · "; }
+
+/* cards: cream, rounded, soft paper shadow */
+body.f1p :is(.disc, .rulesgrid .rule, .strike, .shot, .note, .how, .oapp, .key, .post li, .row) {
+  background: var(--cream) !important; border: 0 !important; border-radius: 18px !important; color: var(--ink) !important;
+  box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1) !important; }
+body.f1p :is(.disc span, .rulesgrid .rule span, .rtile .rt > span, .muted, .shot p, .note, .how small) { color: var(--muted) !important; }
+body.f1p .rl.gold, body.f1p .rl { color: var(--green) !important; }
+body.f1p .hl, body.f1p .disc .hl { color: #b3261e !important; }
+body.f1p footer { border: 0 !important; color: var(--muted) !important; font-size: 13px !important; text-align: center; justify-content: center; }
+body.f1p .thanks { color: var(--green) !important; text-align: center; font-size: 15px !important; }
+
+/* ---- Community rules: numbered tiles with a big green number on the left ---- */
+body.f1p .tiles6 { display: flex !important; flex-direction: column; gap: 10px; }
+html.paper body.f1p .rtile { display: grid !important; grid-template-columns: 74px 1fr; align-items: start; gap: 4px 8px; padding: 12px 14px 12px 10px !important; border: 0 !important;
+  border-radius: 18px !important; background: var(--cream) !important; box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1); aspect-ratio: auto !important; min-height: 0 !important; }
+html.paper body.f1p .rtile .rn { display: block !important; position: static !important; color: #4f9a1e !important; font: 900 50px/1 "Barlow Cond F1", "Arial Narrow", sans-serif !important;
+  text-align: center; padding-top: 2px; text-shadow: 0 2px 0 #2f6a12; }
+html.paper body.f1p .rtile .rt { display: flex; flex-direction: column; gap: 3px; text-align: left; }
+html.paper body.f1p .rtile .rl { color: var(--ink) !important; font-size: 21px !important; font-style: normal; margin: 0 0 2px; }
+html.paper body.f1p .rtile .rt > b, html.paper body.f1p .rtile .rt > span { color: var(--muted) !important; font-size: 15px !important; font-weight: 800; line-height: 1.35; }
+/* full gear: each word with its picture */
+html.paper body.f1p .rtile .chips { grid-column: 1 / -1; display: grid !important; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+html.paper body.f1p .rtile .chips span { display: flex !important; flex-direction: column; align-items: center; gap: 4px; padding: 0 !important; border: 0 !important;
+  font-size: 12px !important; font-weight: 800; color: var(--ink) !important; text-align: center; }
+html.paper body.f1p .rtile .chips span::before { content: ""; width: 100%; aspect-ratio: 1.15; background: center / contain no-repeat; }
+html.paper body.f1p .rtile .chips span:nth-child(1)::before { background-image: url("img/f1/gear/g0.webp"); }
+html.paper body.f1p .rtile .chips span:nth-child(2)::before { background-image: url("img/f1/gear/g1.webp"); }
+html.paper body.f1p .rtile .chips span:nth-child(3)::before { background-image: url("img/f1/gear/g2.webp"); }
+html.paper body.f1p .rtile .chips span:nth-child(4)::before { background-image: url("img/f1/gear/g3.webp"); }
+html.paper body.f1p .rtile .chips span:nth-child(5)::before { background-image: url("img/f1/gear/g4.webp"); }
+/* if you break the rules: one bar, light green warning → dark green banned */
+body.f1p .strikes { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 !important; border-radius: 22px; overflow: hidden; box-shadow: 0 3px 0 #0f4a22, 0 6px 14px rgba(19,61,36,.15); }
+body.f1p .strikes .strike { border-radius: 0 !important; box-shadow: none !important; padding: 12px 16px !important; font-size: 19px !important; font-weight: 900; }
+body.f1p .strikes .s1 { background: #a9dc6a !important; color: var(--ink) !important; }
+body.f1p .strikes .s2 { background: var(--green) !important; color: #fffdf6 !important; }
+body.f1p .strikes small { color: inherit !important; opacity: .8; font-size: 12px !important; }
+body.f1p .rulesgrid { gap: 10px !important; }
+body.f1p .rulesgrid .rule .rn { border: 0 !important; background: none !important; color: #4f9a1e !important; font: 900 34px/1 "Barlow Cond F1", sans-serif !important; }
+body.f1p .rulesgrid .rule b { color: var(--ink) !important; font-size: 16px !important; }
+body.f1p .disc b { color: var(--ink) !important; font-size: 17px !important; }
+@media (max-width: 380px) { body.f1p h1 { font-size: 29px !important; } html.paper body.f1p .rtile { grid-template-columns: 56px 1fr; } html.paper body.f1p .rtile .rn { font-size: 40px !important; } }
+body.f1p .strikes .strike { margin: 0 !important; height: 100%; justify-content: center; }
+
+/* ---- Guides (Navigate, Ride together; gpt_F1_navguide, gpt_F1_rideguide): picture card, green start pill, numbered step cards ---- */
+html.paper body.f1p.guide .hero { padding: 0; background: var(--cream); overflow: hidden; box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1); }
+html.paper body.f1p.guide .hero img { display: block !important; height: 210px; border-radius: 0; }
+html.paper body.f1p.guide .hero .q { padding: 10px 16px 12px; }
+html.paper body.f1p.guide .hero .q p::before { content: none; }
+html.paper body.f1p.guide .hero .q p { font-size: 19px !important; }
+html body.f1p .how:not(#f1) { display: block; margin: 0 0 14px !important; padding: 14px 18px !important; border-radius: 999px !important; background: var(--green) !important; color: #fffdf6 !important;
+  text-align: center; font-size: 19px !important; line-height: 1.3; box-shadow: 0 4px 0 var(--deep), 0 6px 14px rgba(19,61,36,.25) !important; }
+html body.f1p .how:not(#f1) em { color: #e6ff9e !important; font-style: normal; }
+body.f1p.guide .shots { display: flex !important; flex-direction: column; gap: 10px !important; }
+html.paper body.f1p.guide .shot { display: grid !important; grid-template-columns: 58px 1fr 31%; grid-template-areas: "n t i"; align-items: center; gap: 0 10px; padding: 10px !important;
+  text-align: left; overflow: hidden; }
+html.paper body.f1p.guide .shot img { grid-area: i; width: 100%; height: auto; max-height: 170px; object-fit: cover; object-position: top; border: 0 !important; border-radius: 12px; }
+html.paper body.f1p.guide .shot .num { grid-area: n; width: auto; height: auto; margin: 0; border: 0 !important; background: none !important; color: #4f9a1e !important;
+  font: 900 44px/1 "Nunito F1", sans-serif !important; text-align: center; text-shadow: 0 2px 0 #2f6a12; }
+html.paper body.f1p.guide .shot > div { grid-area: t; border-left: 2px solid #e2d3a4; padding-left: 10px; }
+html.paper body.f1p.guide .shot b { padding: 0; color: var(--ink) !important; font-size: 18px !important; line-height: 1.2; }
+html.paper body.f1p.guide .shot span { padding: 4px 0 0; font-size: 14px !important; line-height: 1.35; }
+html.paper body.f1p.guide .shot span.offic { padding: 0; }
+body.f1p.guide .note { margin: 14px 0 20px !important; padding: 14px 18px !important; font-size: 16px; }
+body.f1p.guide .disc.redline { background: #fbf2a6 !important; box-shadow: 0 3px 0 #d8c660, 0 6px 14px rgba(19,61,36,.1) !important; padding: 12px 16px !important; }
+body.f1p.guide .disc.redline b { color: #8e1b1b !important; }
+body.f1p .oapps { display: flex; flex-direction: column; gap: 10px; }
+html.paper body.f1p .oapp { display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-decoration: none; }
+body.f1p .shot:nth-child(odd) .num { color: #4f9a1e !important; }
+html body.f1p.ride .how:not(#f1) { background: #6d3fc4 !important; box-shadow: 0 4px 0 #45237f, 0 6px 14px rgba(60,20,120,.25) !important; }
+html.paper body.f1p.guide.ride .shot .num { color: #7a46d6 !important; text-shadow: 0 2px 0 #45237f !important; }
+
+/* ---- Privacy (gpt_F1_privacy): each section a big cream card with its picture on top, rows inside ---- */
+body.f1p.privacy section { background: var(--cream) !important; border: 0 !important; border-radius: 22px !important; padding: 14px 16px !important; margin: 0 0 14px !important;
+  box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1); }
+body.f1p.privacy section.pv::before { content: ""; display: block; height: 96px; margin: 4px auto 6px; background-position: center; background-size: contain; background-repeat: no-repeat; }
+body.f1p.privacy .pv-phone::before { background-image: url("img/f1/priv-phone.webp"); }
+body.f1p.privacy .pv-share::before { background-image: url("img/f1/priv-share.webp"); }
+body.f1p.privacy .pv-trash::before { background-image: url("img/f1/priv-trash.webp"); }
+body.f1p.privacy section h2 { text-align: center; margin: 0 0 8px !important; font-size: 22px !important; }
+body.f1p.privacy .row { grid-template-columns: 40px 1fr; padding: 10px 0; border-top: 2px dashed #e6d7a8; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+body.f1p.privacy .row:first-of-type { border-top: 0; }
+body.f1p.privacy .row i { width: 40px; height: 40px; border-radius: 50%; background: var(--mint); display: grid; place-items: center; font-size: 20px; }
+body.f1p.privacy .row b { color: var(--ink) !important; font-size: 17px; }
+body.f1p.privacy .row span, body.f1p.privacy .small { color: var(--muted) !important; }
+body.f1p.privacy .pv-trash .small { text-align: center; font-size: 16px; }
+
+/* ---- Sharing GPX: summary as numbered cards, Jul's post as one cream card ---- */
+body.f1p .rulesgrid .rule { display: grid !important; grid-template-columns: 64px 1fr; min-height: 0 !important; height: auto !important; text-align: left !important; align-items: start; gap: 4px 10px !important; padding: 12px 14px 12px 8px !important; }
+body.f1p .rulesgrid .rule > div { text-align: left !important; }
+body.f1p .rulesgrid .rule .rn { text-align: center; white-space: nowrap; font-size: 40px !important; line-height: 1 !important; }
+body.f1p .rulesgrid .rule .rl { color: var(--ink) !important; font-size: 19px !important; font-style: normal; display: block; margin: 0 0 4px; }
+html.paper body.f1p .band { display: block; position: relative; height: 150px; margin: 18px 0 0; border: 0; border-radius: 22px 22px 0 0; overflow: hidden; }
+html.paper body.f1p .band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+html.paper body.f1p .band h2 { position: absolute; left: 16px; bottom: 6px; margin: 0 !important; color: #fffdf6 !important; }
+html.paper body.f1p .post { background: var(--cream) !important; border-radius: 0 0 22px 22px; padding: 14px 18px 18px; box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1); }
+html.paper body.f1p .post li { background: #fff8de !important; box-shadow: none !important; border-radius: 14px !important; padding: 10px 12px; margin: 0 0 8px; }
+html.paper body.f1p .post p, html.paper body.f1p .post li span { color: var(--ink) !important; font-size: 16px; }
+html.paper body.f1p .post .by { color: var(--green) !important; }
+html.paper body.f1p .post img { border-radius: 14px; }
+
+/* ---- Join the group (gpt_F1_joingroup): cream tick cards with a dark-green box, big green send pill ---- */
+body.f1p.join .f1head .group { margin: 0 !important; color: var(--ink) !important; font-size: 17px; }
+body.f1p.join #heroWrap { margin: 0 0 10px; padding: 6px 10px 0; border-radius: 20px; background: var(--mint); overflow: hidden; }
+body.f1p.join .hero path[fill="url(#hill)"] { fill: #4f9a35; }
+body.f1p.join .hero .dust { fill: #c9a96a; }
+body.f1p.join .hero [stroke="#ecedef"], body.f1p.join .hero [stroke="#cfd3d8"] { stroke: #133d24; }
+body.f1p.join .draft { background: #fbf2a6 !important; border: 0 !important; color: #6b5212 !important; border-radius: 16px !important; box-shadow: 0 3px 0 #d8c660; }
+body.f1p.join .intro { color: var(--ink); font-size: 17px; }
+body.f1p.join .fuel .bar { background: #f1e6bf; border: 0; height: 16px; }
+body.f1p.join .tick { background: var(--cream) !important; border: 0 !important; border-radius: 18px !important; padding: 12px 14px !important;
+  box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1); }
+body.f1p.join .tick .ico { background: var(--mint) !important; color: var(--green) !important; border-radius: 14px; }
+body.f1p.join .tick b { color: var(--ink) !important; font-size: 17px !important; }
+body.f1p.join .tick .fun { color: #b45309 !important; }
+body.f1p.join .tick .sub, body.f1p.join .left, body.f1p.join footer { color: var(--muted) !important; }
+body.f1p.join .tick a { color: var(--green) !important; }
+body.f1p.join .tick input { width: 36px; height: 36px; border: 3px solid var(--green) !important; border-radius: 10px; background: #fffdf6 !important; }
+body.f1p.join .tick input:checked { background: var(--green) !important; }
+body.f1p.join .tick input:checked::after { border-color: #fffdf6 !important; }
+body.f1p.join .tick:has(input:checked) { box-shadow: 0 3px 0 var(--green), 0 6px 14px rgba(19,61,36,.15); }
+body.f1p.join .tick:has(input:checked) .ico { background: var(--green) !important; color: #fffdf6 !important; }
+body.f1p.join label.name { color: var(--ink); }
+body.f1p.join input[type=text] { background: #fffdf6 !important; border: 2px solid #e2d3a4 !important; color: var(--ink) !important; border-radius: 14px; }
+body.f1p.join input[type=text]:focus { border-color: var(--green) !important; }
+body.f1p.join .go { border-radius: 999px !important; background: var(--green) !important; color: #fffdf6 !important; font-size: 21px !important; box-shadow: 0 4px 0 var(--deep), 0 6px 14px rgba(19,61,36,.25) !important; }
+body.f1p.join .go:disabled { background: #e9dfbd !important; color: #8a8063 !important; box-shadow: 0 3px 0 #d6c48f !important; }
+body.f1p.join .msg.err { background: #fde2e0 !important; color: #8e1b1b !important; border: 0 !important; border-radius: 14px; }
+body.f1p.join .done { background: var(--cream) !important; border: 0 !important; border-radius: 22px !important; box-shadow: 0 3px 0 var(--green), 0 6px 14px rgba(19,61,36,.15); color: var(--ink); }
+body.f1p.join .done h2 { color: var(--green) !important; }
+body.f1p.join .done .meme { color: #b45309 !important; }
+
+/* ---- About this group (legal): the same cream cards with a mint picture and a green number ---- */
+body.f1p.legal .rule { background: var(--cream) !important; border: 0 !important; border-radius: 18px !important; padding: 14px !important; margin: 0 0 10px !important;
+  box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1); }
+body.f1p.legal .ico { background: var(--mint) !important; color: var(--green) !important; border-radius: 14px; }
+body.f1p.legal .ico .n { background: var(--green) !important; color: #fffdf6 !important; }
+body.f1p.legal .rule b { color: var(--ink) !important; font-size: 17px !important; }
+body.f1p.legal .rule span { color: var(--muted) !important; }
+body.f1p.legal .rule a, body.f1p.legal .hl { color: var(--green) !important; }
+body.f1p.legal .nots { color: var(--ink); }
+body.f1p.legal .nots span { background: #fde2e0 !important; color: #8e1b1b !important; border: 0 !important; }
+
+/* ---- Sharing GPX: the site's QR code on a hanging paper tag + Copy link (gpt_F1_share) ---- */
+body.f1p .sitecard { display: grid; grid-template-columns: 128px 1fr; gap: 16px; align-items: center; background: var(--cream); border-radius: 20px; padding: 30px 16px 16px; margin: 0 0 16px;
+  box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1); }
+body.f1p .sitecard .tag { position: relative; background: #fffaf0; border-radius: 14px 14px 18px 18px; padding: 26px 12px 12px; transform: rotate(-3deg);
+  box-shadow: 0 3px 0 #d6c48f, 0 6px 12px rgba(19,61,36,.16); }
+body.f1p .sitecard .tag::before { content: ""; position: absolute; top: 8px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--cream); box-shadow: inset 0 0 0 3px var(--green); }
+body.f1p .sitecard .tag::after { content: ""; position: absolute; top: -26px; left: 50%; width: 22px; height: 38px; margin-left: -11px; border-radius: 50% 50% 40% 40%; border: 3px solid #b88a4a; border-bottom-color: transparent; }
+body.f1p .sitecard .tag svg { display: block; width: 100%; height: auto; }
+body.f1p .sitecard .tag svg path { fill: var(--ink); }
+body.f1p .sitecard .sc-r { display: grid; gap: 12px; min-width: 0; }
+body.f1p .sitecard b { font-size: 18px; font-weight: 900; color: var(--ink); overflow-wrap: anywhere; }
+body.f1p .sitecard button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border: 0; border-radius: 999px; background: var(--green); color: #fffdf6;
+  font: 900 18px "Nunito F1", system-ui, sans-serif; box-shadow: 0 4px 0 #0f4a22; cursor: pointer; }
+body.f1p .sitecard button::before { content: ""; width: 20px; height: 20px; flex: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='13' height='13' rx='3'/%3E%3Cpath d='M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='13' height='13' rx='3'/%3E%3Cpath d='M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* headings in the condensed face, mixed case (Chu 12/15: as the mockups) */
+body.f1p :is(h1, h2):not(#f1) { font-family: "Barlow Cond F1", "Arial Narrow", sans-serif !important; letter-spacing: 0 !important; }
+body.f1p h1 { font-size: 38px !important; line-height: 1 !important; }
+body.f1p h2 { font-size: 26px !important; }
